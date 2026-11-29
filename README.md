@@ -1,47 +1,66 @@
+**Point your agent to [AGENTS.md](AGENTS.md) to build your own interactive portfolio.**
+
+If you’re new to building websites, paste this into Codex, Claude Code, or your coding agent of choice.
+
+```text
+Help me build an interactive portfolio. Follow the guide at
+https://github.com/ContactTrusted/scene-portfolio-starter/blob/main/AGENTS.md
+and get the project files if needed. Ask me what I want to show, who it’s for, and
+what scene or reference I have in mind. Build a local preview with my
+work, test it on desktop and phone layouts, and show me how to leave
+feedback on specific parts of the scene. Pause before publishing.
+```
+
 # Scene Portfolio Starter
 
-Make an interactive portfolio from a place, an object collection or an illustration of your own. The sample turns an investigation board into navigation. The map, photograph and signal sheet open real project pages.
+Make the entrance to your portfolio a scene visitors can explore. A jacket on a coat rack might open a fashion project. A tape on a mixing desk might open a film. Pick a setting that feels like your work, then give the objects a reason to be there.
 
-## Start with your agent
+## The starter is an investigation board
 
-Give your coding agent this repository and this prompt:
+![Fieldwork, the starter demo, with a map, coastal print, and signal chart pinned to a corkboard](docs/images/fieldwork-starter.jpg)
 
-> Read AGENTS.md and help me make an interactive portfolio with this starter. Ask what I want to show, who should see it, and what scene or reference I want to use. Build a working local preview, help me give precise feedback on it, test it, and pause before you publish.
+**Fieldwork** is the example included here. Click the map, coastal print, or signal chart to open its project. The text links below the board offer the same paths on smaller screens. Use the board as a starting point for the interaction and replace the setting, art, and projects with your own.
 
-Bring a few pieces of work, a rough idea or reference image, and any assets you want to use. The board is an example you can replace. The agent can build a different layout or scene.
+## How I built the Tokyo alley
 
-## Try the sample
+My portfolio started with a photograph of a street in Golden Gai. I wanted visitors to look around, pick a sign that caught their eye, and see where it led, just as they would in the alley. [Explore the live portfolio](https://portfolio.huko.me/)
 
-Open [public/index.html](public/index.html) in a browser, or serve it locally from the repo:
+| Original reference | V1 · First modeled render | Final · Interactive portfolio |
+| :---: | :---: | :---: |
+| [![Photograph of the neon-lit Golden Gai alley](docs/images/tokyo-reference.jpg)](docs/images/tokyo-reference.jpg) | [![V1 alley render with simplified surfaces, pavement and rack](docs/images/tokyo-v1.jpg)](docs/images/tokyo-v1.jpg) | [![Final alley render with portfolio signs, the wire rack and lit storefronts](docs/images/tokyo-final.jpg)](docs/images/tokyo-final.jpg) |
+
+V1 had the right framing and most of the signs, but it still felt like a PS2 game. The pavement looked too smooth and the wire rack read as a solid block. I kept the camera fixed and worked those details one at a time until the street felt convincing. Then I turned the signs and rack into ways to navigate the site.
+
+### Give your agent a point to work from
+
+[![The photo and an intermediate render side by side, with matching pins on the rack and pavement and notes about both](docs/images/coordinate-review.jpg)](docs/images/coordinate-review.jpg)
+
+I pinned the rack and asked for a clearer wire frame and clip lamp. Another pin marked where I wanted to compare the pavement grain and wet reflections. When a new render came back, I went straight to the same spots to check the result.
+
+The starter includes a small **scene reviewer** for this part of the workflow. It opens two aligned images side by side, puts the same numbered pin on both, and saves the note locally. Your agent can use the coordinates and the note to find the change you meant.
+
+## Run it yourself
+
+| I want to… | Where to start |
+| --- | --- |
+| Ask an agent to customize the starter | [AGENTS.md](AGENTS.md) |
+| Try the investigation board | Run the preview command below and click a paper. |
+| Compare my own reference and render | Run the scene reviewer command below, then open the URL it prints. |
+| Make an ASCII scene | See the optional [ascii.rest skill](https://github.com/bas3line/ascii/tree/main/skills/ascii-rest). |
+| Put my portfolio online | [Deploy to Cloudflare or another static host](DEPLOY.md). |
+
+**Preview the board** with Python 3, then visit [localhost:8000](http://127.0.0.1:8000).
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory public
 ```
 
-Visit [localhost:8000](http://127.0.0.1:8000). Select one of the three pinned objects or a project link below the board. There is no public build step or runtime dependency.
-
-## Give feedback on images
-
-The private reviewer is a separate local page for pointing at an exact place in an image. For example, you can place a pin on a blurry label, type “make this sign easier to read on phones,” and give your agent the numbered note. The sample compares two versions of the map.
-
-On macOS or Linux, or inside WSL on Windows, run:
-
-```sh
-python3 review.py
-```
-
-Open the printed URL. Click an image or use **Add center pin** and adjust its percentages. Zoom and scroll together, type a note, then wait for **Saved to workspace**. **Download notes** gives you a portable copy. Stop the local service with Ctrl+C.
-
-Use your own drafts with:
+**Open the private scene reviewer** on macOS, Linux, or Windows via WSL. Run it without arguments to compare the two sample map renders.
 
 ```sh
 python3 review.py --reference path/to/reference.png --candidate path/to/render.webp
 ```
 
-Use the same crop and proportions for both images. Each exact image pair gets its own workspace record in `private-review/`. Download notes before changing the pair, then use **Carry pins from a review** on an aligned revision. **Restore previous save** swaps in the last saved version and keeps the current save as the recovery copy.
+Use images with the same framing. Click a detail, type a note, and wait for **Saved to workspace**. Download your notes if you want to carry them to an aligned revision. The reviewer saves to `private-review/`. Ctrl+C stops either local service.
 
-## Next
-
-- [Agent workflow](AGENTS.md) covers customization, accessibility, image hygiene and verification. It includes an optional ASCII direction.
-- [Hosting guide](DEPLOY.md) covers preview, Cloudflare and other static hosts.
-- [Asset credits](CREDITS.md) and [MIT license](LICENSE) cover the included code, docs and original sample art.
+[MIT license](LICENSE) · [Asset credits and case-study image rights](CREDITS.md)
