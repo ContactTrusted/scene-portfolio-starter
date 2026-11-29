@@ -1,0 +1,9 @@
+/private-review/
+/.wrangler/
+/__pycache__/
+**/__pycache__/
+.DS_Store
+.env
+.env.*
+.dev.vars
+.dev.vars.*

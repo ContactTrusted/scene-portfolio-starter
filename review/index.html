@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scene reviewer</title>
+<link rel="stylesheet" href="/review.css">
+<script src="/review.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+  <div><h1>Scene reviewer</h1><p>Compare the two images. Add a pin to show exactly where a change belongs.</p></div>
+  <div class="session"><span id="session"></span><button id="extend" type="button" disabled>Extend session</button></div>
+</header>
+<div class="toolbar">
+  <label for="zoom">Zoom</label>
+  <select id="zoom"><option value="fit">Fit</option><option value="1">1× pixels</option><option value="2">2× pixels</option></select>
+  <button id="add-center" type="button" disabled>Add center pin</button>
+  <span id="save-status" role="status">Reading workspace…</span>
+  <button id="save" type="button" disabled>Save changes</button>
+</div>
+<p id="alignment" hidden></p>
+<div class="compare">
+  <section><h2>Reference <small id="reference-name"></small></h2><div class="pane" tabindex="0"><div class="canvas"><img src="/reference" alt="Reference image" draggable="false"><div class="markers"></div></div></div></section>
+  <section><h2>Candidate <small id="candidate-name"></small></h2><div class="pane" tabindex="0"><div class="canvas"><img src="/candidate" alt="Candidate image" draggable="false"><div class="markers"></div></div></div></section>
+</div>
+<section class="notes">
+  <div>
+    <h2>Pins</h2>
+    <ul id="pins"></ul>
+  </div>
+  <div id="selected" hidden>
+    <h2 id="selected-title"></h2>
+    <label for="note">Note</label>
+    <textarea id="note" maxlength="1200" rows="4" placeholder="Describe the change you want in this area."></textarea>
+    <div class="coordinates">
+      <label>X (%) <input id="x" type="number" min="0" max="100" step="0.1"></label>
+      <label>Y (%) <input id="y" type="number" min="0" max="100" step="0.1"></label>
+      <button id="remove" type="button">Remove pin</button>
+    </div>
+  </div>
+</section>
+<footer>
+  <button id="export" type="button" disabled>Download notes</button>
+  <button id="import-button" type="button" disabled>Carry pins from a review</button>
+  <input id="import" type="file" accept="application/json,.json" hidden>
+  <button id="restore" type="button" disabled>Restore previous save</button>
+</footer>
+</main>
+</body>
+</html>

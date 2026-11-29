@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;background:#202620;color:#f3efdf;font:16px/1.45 system-ui,sans-serif}
+body{margin:0}
+main{max-width:1480px;padding:24px 32px 40px;margin:auto}
+header,.toolbar,.session,footer,.coordinates{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;align-items:start;margin-bottom:18px}
+h1{margin:0;font:500 clamp(37px,6vw,64px)/1 Georgia,serif;letter-spacing:-.055em}
+header p{margin:8px 0;color:#ccc8b6}
+h2{margin:0 0 8px;font-size:1rem}
+h2 small{color:#bab59f;padding-left:8px;font-weight:400}
+button,select,input,textarea{font:inherit;border:1px solid #788174;border-radius:5px;background:#333e33;color:inherit;padding:6px 10px}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.5}
+button:hover:not(:disabled){background:#4d5949}
+:focus-visible{outline:3px solid #f1c476;outline-offset:3px}
+.toolbar{margin-bottom:12px}
+#save-status{margin-left:auto;color:#f0d8a0}
+.compare,.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pane{height:clamp(200px,39vw,510px);overflow:auto;background:#151915;border:1px solid #788174}
+.canvas{position:relative;width:max-content;max-width:none}
+.canvas img{display:block;cursor:crosshair;width:100%;height:auto}
+.markers{position:absolute;inset:0;pointer-events:none}
+.marker{position:absolute;pointer-events:auto;display:grid;place-content:center;transform:translate(-50%,-50%);padding:0;width:27px;height:27px;border-radius:50%;font-size:12px;font-weight:800;background:#963b28;border:2px solid #f9e3b5;color:white}
+.marker[aria-pressed=true]{background:#fff0bd;color:#2b2d24;border-color:#4d2016}
+.notes{margin-top:24px}
+#pins{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+#pins button{width:100%;text-align:left}
+#pins button[aria-pressed=true]{border-color:#f3cd7b}
+textarea{display:block;width:100%;margin:4px 0 10px;resize:vertical}
+.coordinates input{width:80px}
+footer{margin-top:20px}
+#alignment{color:#ffdf92}
+@media(max-width:690px){main{padding:18px 14px 32px}.compare,.notes{grid-template-columns:1fr}#save-status{margin-left:0}.pane{height:230px}}
